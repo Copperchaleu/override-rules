@@ -12,7 +12,7 @@ DOMAIN,0123456789nonexistent.com
 DOMAIN,0d.kebhana.mx
 DOMAIN,1337.abcvg.info
 DOMAIN,6ahddutb1ucc3cp.ru
-DOMAIN_SUFFIX,zmpt.cc
+DOMAIN-SUFFIX,zmpt.cc
 DOMAIN,aboutbeautifulgallopinghorsesinthegreenpasture.online
 DOMAIN,admin.52ywp.com
 DOMAIN,bandito.byterunner.io
@@ -240,11 +240,11 @@ DOMAIN-SUFFIX,passthepopcorn.me
 DOMAIN-SUFFIX,pornbits.net
 DOMAIN-SUFFIX,privatehd.to
 DOMAIN-SUFFIX,pterclub.com
-DOMAIN_SUFFIX,pterclub.net
+DOMAIN-SUFFIX,pterclub.net
 DOMAIN-SUFFIX,pthome.net
 DOMAIN-SUFFIX,ptsbao.club
 DOMAIN-SUFFIX,pttime.org
-DOMAIN_SUFFIX,pttime.fun
+DOMAIN-SUFFIX,pttime.fun
 DOMAIN-SUFFIX,pussytorrents.org
 DOMAIN-SUFFIX,qingwa.pro
 DOMAIN-SUFFIX,redacted.ch
@@ -264,10 +264,10 @@ DOMAIN-SUFFIX,trontv.com
 DOMAIN-SUFFIX,u2.dmhy.org
 DOMAIN-SUFFIX,uhdbits.org
 DOMAIN-SUFFIX,xauat6.edu.cn
-DOMAIN_SUFFIX,cspt.top
-DOMAIN_SUFFIX,cspt.cc
-DOMAIN_SUFFIX,cspt.date
-DOMAIN_SUFFIX,novahd.top
+DOMAIN-SUFFIX,cspt.top
+DOMAIN-SUFFIX,cspt.cc
+DOMAIN-SUFFIX,cspt.date
+DOMAIN-SUFFIX,novahd.top
 DOMAIN-KEYWORD,announce
 DOMAIN-KEYWORD,chdbits
 DOMAIN-KEYWORD,m-team
