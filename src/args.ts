@@ -3,20 +3,20 @@ import type { FeatureFlags, GroupType, ScriptArgs } from "./types";
 
 /**
  * 解析 grouptype 参数，支持向后兼容旧 loadbalance 参数。
- * - 优先使用 `grouptype`（0=select, 1=url-test, 2=load-balance）
+ * - 当前所有代理组均固定输出为 select，解析结果仅用于保留旧参数和文件名兼容性。
  * - 若 `grouptype` 不存在但 `loadbalance` 存在：true→2, false→1
- * - 均不存在时默认为 0（select）
+ * - 均不存在时默认为 0
  * - 非法值回退为 0
  * @param args - 从外部脚本环境传入的原始参数对象
- * @returns 解析后的代理组类型：0=select, 1=url-test, 2=load-balance
+ * @returns 兼容旧链接的代理组类型编号
  * @example
  * ```ts
  * // grouptype 优先
- * parseGroupType({ grouptype: "1" }); // => 1 (url-test)
+ * parseGroupType({ grouptype: "1" }); // => 1
  * // 回退到 loadbalance
- * parseGroupType({ loadbalance: "true" }); // => 2 (load-balance)
- * // 均不存在时默认 select
- * parseGroupType({}); // => 0 (select)
+ * parseGroupType({ loadbalance: "true" }); // => 2
+ * // 均不存在时默认 0
+ * parseGroupType({}); // => 0
  * ```
  */
 function parseGroupType(args: ScriptArgs): GroupType {

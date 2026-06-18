@@ -23,41 +23,11 @@ interface BuildGroupByTypeInput {
 }
 
 /**
- * 根据代理组类型生成对应的代理组配置。
- * 将 groupType 映射为具体的类型字段（select/url-test/load-balance），
- * 并与节点来源字段合并，消除各处重复的 switch 逻辑。
+ * 统一生成 select 类型代理组。
+ * groupType 参数仅为兼容旧链接保留，不再改变输出分组类型。
  */
-function buildGroupByType({
-    name,
-    icon,
-    groupType,
-    nodeSource,
-}: BuildGroupByTypeInput): ProxyGroup {
-    switch (groupType) {
-        case 0:
-            return { name, icon, type: "select", ...nodeSource };
-        case 1:
-            return {
-                name,
-                icon,
-                type: "url-test",
-                url: "https://cp.cloudflare.com/generate_204",
-                interval: 60,
-                tolerance: 20,
-                ...nodeSource,
-            };
-        case 2:
-            return {
-                name,
-                icon,
-                type: "load-balance",
-                strategy: "sticky-sessions",
-                url: "https://cp.cloudflare.com/generate_204",
-                interval: 60,
-                tolerance: 20,
-                ...nodeSource,
-            };
-    }
+function buildGroupByType({ name, icon, nodeSource }: BuildGroupByTypeInput): ProxyGroup {
+    return { name, icon, type: "select", ...nodeSource };
 }
 
 /**
@@ -65,7 +35,7 @@ function buildGroupByType({
  * @param input - 构建地区代理组所需的输入参数
  * @param input.countries - 需要生成代理组的地区名称列表（不含后缀）
  * @param input.landing - 是否启用落地节点模式；启用时将排除落地节点
- * @param input.groupType - 代理组类型：0=select, 1=url-test, 2=load-balance
+ * @param input.groupType - 兼容旧参数，当前所有地区代理组都输出为 select
  * @param input.regexFilter - 是否使用正则过滤模式（`include-all` + `filter`）
  * @param input.countryInfo - 地区节点信息数组，用于非正则模式下直接枚举节点名称
  * @returns 生成的地区代理组配置数组
@@ -317,20 +287,14 @@ export function buildProxyGroups({
         {
             name: PROXY_GROUPS.AUTO,
             icon: `${CDN_URL}/gh/Koolson/Qure@master/IconSet/Color/Auto.png`,
-            type: "url-test",
-            url: "https://cp.cloudflare.com/generate_204",
+            type: "select",
             proxies: defaultFallback,
-            interval: 60,
-            tolerance: 20,
         },
         {
             name: PROXY_GROUPS.FALLBACK,
             icon: `${CDN_URL}/gh/Koolson/Qure@master/IconSet/Color/Available_1.png`,
-            type: "fallback",
-            url: "https://cp.cloudflare.com/generate_204",
+            type: "select",
             proxies: defaultFallback,
-            interval: 60,
-            tolerance: 20,
         },
         {
             name: PROXY_GROUPS.AD_BLOCK,
