@@ -25,9 +25,9 @@ export function parseLowCost(config: ClashConfig): string[] {
 }
 
 /**
- * 将订阅中的所有节点按是否为落地节点进行分类。
+ * 将订阅中的所有节点按是否为家宽/落地节点进行分类。
  * @param config - 当前的 Clash 配置对象，需包含 `proxies` 字段
- * @returns 包含 `landingNodes`（落地节点名称列表）和 `nonLandingNodes`（非落地节点名称列表）的对象
+ * @returns 包含 `landingNodes`（家宽/落地节点名称列表）和 `nonLandingNodes`（非家宽/落地节点名称列表）的对象
  */
 export function parseNodesByLanding(config: ClashConfig): {
     landingNodes: string[];
@@ -53,18 +53,19 @@ export function parseNodesByLanding(config: ClashConfig): {
 
 /**
  * 遍历订阅中的所有节点，按 `countriesMeta` 中定义的地区进行归类。
+ * 家宽/落地节点优先归入独立分组，因此默认会从地区分组中排除。
  * @param config - 当前的 Clash 配置对象，需包含 `proxies` 字段
- * @param landing - 是否启用落地节点模式；为 `true` 时将跳过落地节点，默认为 `false`
+ * @param excludeLandingNodes - 是否跳过家宽/落地节点，默认为 `true`
  * @returns 按地区归类后的节点信息数组，每项包含 `country`（地区名）和 `nodes`（节点名称列表）
  */
-export function parseCountries(config: ClashConfig, landing = false): CountryInfoItem[] {
+export function parseCountries(config: ClashConfig, excludeLandingNodes = true): CountryInfoItem[] {
     const proxies = config.proxies || [];
     const countryNodes: Record<string, string[]> = Object.create(null);
 
     for (const proxy of proxies) {
         const name = proxy.name || "";
 
-        if (landing && LANDING_NODE_MATCHER.regex.test(name)) continue;
+        if (excludeLandingNodes && LANDING_NODE_MATCHER.regex.test(name)) continue;
 
         for (const [country, regex] of Object.entries(COUNTRY_REGEX_MAP)) {
             if (!regex.test(name)) continue;

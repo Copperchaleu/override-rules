@@ -196,7 +196,7 @@ export interface BaseLists {
 }
 
 export interface BuildBaseListsInput {
-    landing: boolean;
+    landingGroupEnabled: boolean;
     lowCostNodes: string[];
     countryGroupNames: string[];
     nonLandingNodes: string[];
@@ -205,7 +205,6 @@ export interface BuildBaseListsInput {
 
 export interface BuildCountryProxyGroupsInput {
     countries: string[];
-    landing: boolean;
     groupType: GroupType;
     regexFilter: boolean;
     countryInfo: CountryInfoItem[];
@@ -213,6 +212,7 @@ export interface BuildCountryProxyGroupsInput {
 
 export interface BuildProxyGroupsInput {
     landing: boolean;
+    landingGroupEnabled: boolean;
     regexFilter: boolean;
     groupType: GroupType;
     countries: string[];

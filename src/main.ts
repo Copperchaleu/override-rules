@@ -5,7 +5,7 @@ https://github.com/powerfullz/override-rules
 支持的传入参数：
 - grouptype: 兼容旧链接保留，当前所有代理组均固定输出为 select
   - 向后兼容：旧 loadbalance 参数仍可传入，但不再改变代理组类型
-- landing: 启用落地节点功能（如机场家宽/星链/落地分组，默认 false）
+- landing: 启用链式代理前置代理；家宽节点组默认按名称自动识别（默认 false）
 - ipv6: 启用 IPv6 支持（默认 false）
 - tun: 启用 TUN 模式（默认 false）
 - full: 输出完整配置（适合纯内核启动，默认 false）
@@ -68,14 +68,12 @@ const {
 } = buildFeatureFlags(rawArgs);
 
 function main(config: ClashConfig): ClashConfig {
-    const countryInfo = parseCountries(config, landing);
+    const { landingNodes, nonLandingNodes } = parseNodesByLanding(config);
+    const landingGroupEnabled = landingNodes.length > 0 || regexFilter;
+    const countryInfo = parseCountries(config);
     const lowCostNodes = parseLowCost(config);
     const countryGroupNames = getCountryGroupNames(countryInfo, countryThreshold);
     const countries = stripNodeSuffix(countryGroupNames);
-
-    const { landingNodes, nonLandingNodes } = landing
-        ? parseNodesByLanding(config)
-        : { landingNodes: [], nonLandingNodes: [] };
 
     const {
         defaultProxies,
@@ -84,7 +82,7 @@ function main(config: ClashConfig): ClashConfig {
         defaultFallback,
         frontProxySelector,
     } = buildBaseLists({
-        landing,
+        landingGroupEnabled,
         lowCostNodes,
         countryGroupNames,
         nonLandingNodes,
@@ -93,7 +91,6 @@ function main(config: ClashConfig): ClashConfig {
 
     const countryProxyGroups = buildCountryProxyGroups({
         countries,
-        landing,
         groupType,
         regexFilter,
         countryInfo,
@@ -101,6 +98,7 @@ function main(config: ClashConfig): ClashConfig {
 
     const proxyGroups = buildProxyGroups({
         landing,
+        landingGroupEnabled,
         regexFilter,
         groupType,
         countries,

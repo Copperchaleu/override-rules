@@ -55,7 +55,7 @@
 目前支持的参数：
 
 *   `grouptype`：兼容历史链接保留；当前所有代理组均固定为 `select`
-*   `landing`：启用落地节点功能（如机场家宽/星链/落地分组，默认 false）[^landing]
+*   `landing`：启用链式代理前置代理；家宽节点组默认按名称自动识别，不需要此参数（默认 false）[^landing]
 *   `ipv6`：启用 IPv6 支持（默认 false）
 *   `full`：生成完整配置（适合纯内核启动，默认 false）
 *   `keepalive`：启用 TCP Keep Alive（默认 false）[^fn2]
@@ -67,7 +67,7 @@
 
 > **向后兼容**：旧的 `loadbalance` 参数仍然可传入，但当前不会改变代理组类型。
 
-[^landing]: 注意在默认的枚举模式下，如果没有符合条件的落地节点（e.g 名称中带有「家宽」、「商宽」、「落地」等关键词的节点），内核会无法启动。
+[^landing]: 仅在需要链式代理时启用；普通家宽节点分组会自动识别名称中带有「家宽」、「商宽」、「落地」等关键词的节点。
 [^quic]: 默认屏蔽了 QUIC 流量防止节点 UDP 性能不佳影响上网体验，如果确信节点质量良好，建议设置为 true。
 [^regex]: 默认情况下覆写脚本会直接把节点都筛选好，如果想让内核来筛（比如，你在 Clash Party 客户端里额外添加了自建节点，想直接通过正则表达式筛选进入配置文件）那就打开吧。
 
@@ -83,7 +83,7 @@
 https://cdn.jsdelivr.net/gh/powerfullz/override-rules/convert.min.js
 ```
 
-有链式代理需求，使用`landing=true`参数：
+有链式代理需求，才需要使用`landing=true`参数：
 
 ```
 https://cdn.jsdelivr.net/gh/powerfullz/override-rules/convert.min.js#landing=true
@@ -113,7 +113,9 @@ https://raw.githubusercontent.com/powerfullz/override-rules/refs/heads/preview/c
 
 ### 关于链式代理的说明
 
-若有链式代理需求，直接在 JS 链接后加 `landing=true` 参数即可（例如：`convert.min.js#landing=true`）。这样会新增「落地节点」和「前置代理」两个代理组，其中「落地节点」会自动匹配名称包含「家宽」「家庭」「商宽」「落地」「Starlink/星链」等关键词的节点，其他诸如「香港节点」等国家/地区分组会自动剔除这些落地节点。需要被链式代理的落地节点请在你的订阅里为该节点配置 `dialer-proxy: "前置代理"`，示例：
+名称包含「家宽」「家庭」「商宽」「落地」「Starlink/星链」等关键词的节点会自动进入「家宽节点」组，并优先从「香港节点」「日本节点」等国家/地区分组中排除；这个普通分组不需要 `landing=true`。
+
+若有链式代理需求，直接在 JS 链接后加 `landing=true` 参数即可（例如：`convert.min.js#landing=true`）。这样会额外新增「前置代理」组，家宽节点仍由「家宽节点」组统一承载。需要被链式代理的家宽节点请在你的订阅里为该节点配置 `dialer-proxy: "前置代理"`，示例：
 
 ```yaml
 proxies:

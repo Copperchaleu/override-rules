@@ -34,7 +34,6 @@ function buildGroupByType({ name, icon, nodeSource }: BuildGroupByTypeInput): Pr
  * 为每个地区生成对应的代理组配置。
  * @param input - 构建地区代理组所需的输入参数
  * @param input.countries - 需要生成代理组的地区名称列表（不含后缀）
- * @param input.landing - 是否启用落地节点模式；启用时将排除落地节点
  * @param input.groupType - 兼容旧参数，当前所有地区代理组都输出为 select
  * @param input.regexFilter - 是否使用正则过滤模式（`include-all` + `filter`）
  * @param input.countryInfo - 地区节点信息数组，用于非正则模式下直接枚举节点名称
@@ -42,7 +41,6 @@ function buildGroupByType({ name, icon, nodeSource }: BuildGroupByTypeInput): Pr
  */
 export function buildCountryProxyGroups({
     countries,
-    landing,
     groupType,
     regexFilter,
     countryInfo,
@@ -65,7 +63,7 @@ export function buildCountryProxyGroups({
             : {
                   "include-all": true as const,
                   filter: meta.pattern,
-                  ...(landing ? { "exclude-filter": LANDING_NODE_MATCHER.pattern } : {}),
+                  "exclude-filter": LANDING_NODE_MATCHER.pattern,
               };
 
         groups.push(buildGroupByType({ name, icon, groupType, nodeSource }));
@@ -76,6 +74,7 @@ export function buildCountryProxyGroups({
 
 export function buildProxyGroups({
     landing,
+    landingGroupEnabled,
     regexFilter,
     groupType,
     countries,
@@ -119,7 +118,7 @@ export function buildProxyGroups({
                       : { proxies: frontProxySelector }),
               }
             : null,
-        landing
+        landingGroupEnabled
             ? {
                   name: PROXY_GROUPS.LANDING,
                   icon: `${CDN_URL}/gh/Koolson/Qure@master/IconSet/Color/Airport.png`,
